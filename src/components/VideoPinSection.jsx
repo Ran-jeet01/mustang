@@ -1,17 +1,14 @@
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useMediaQuery } from "react-responsive";
 
 const VideoPinSection = () => {
   const video = useRef(null);
   const [playing, setPlaying] = useState(false);
-  const isMobile = useMediaQuery({
-    query: "(max-width: 768px)",
-  });
 
   useGSAP(() => {
-    if (!isMobile) {
+    const media = gsap.matchMedia();
+    media.add("(min-width: 769px)", () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".vd-pin-section",
@@ -22,36 +19,34 @@ const VideoPinSection = () => {
         },
       });
 
-      tl.to(".video-box", {
+      tl.fromTo(".video-box", { clipPath: "circle(6% at 50% 50%)" }, {
         clipPath: "circle(100% at 50% 50%)",
         ease: "power1.inOut",
-      });
-    }
+      }).to(".reel-control", { top: "80%", ease: "power1.inOut" }, "<");
+    });
+    return () => media.revert();
   });
 
   return (
     <section className="vd-pin-section">
-      <div
-        style={{
-          clipPath: isMobile
-            ? "circle(100% at 50% 50%)"
-            : "circle(6% at 50% 50%)",
-        }}
-        className="size-full video-box"
-      >
+      <div className="size-full video-box">
         <video
           ref={video}
-          src="/videos/mustang.mp4"
-          poster="/images/moment-0.webp"
-          playsInline muted loop autoPlay
+          src="/videos/mustang-flavors.mp4"
+          poster="/images/mustang-flavors.webp"
+          aria-label="Six Mustang flavors rotating in a chocolate milk splash"
+          playsInline
+          muted
+          loop
+          autoPlay
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         />
 
         <button
           type="button"
-          className="abs-center md:scale-100 scale-200 cursor-pointer"
-          aria-label={playing ? "Pause Mustang reel" : "Play Mustang reel"}
+          className="reel-control abs-center md:scale-100 scale-200 cursor-pointer"
+          aria-label={playing ? "Pause Mustang flavor reel" : "Play Mustang flavor reel"}
           onClick={() => playing ? video.current.pause() : video.current.play()}
         >
           <img src="/images/circle-text.svg" alt="" className="spin-circle" />

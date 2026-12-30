@@ -218,6 +218,13 @@ body::-webkit-scrollbar {
     }
 
     .vd-pin-section {
+      @media (min-width: 769px) {
+        .video-box { clip-path: circle(6% at 50% 50%); }
+      }
+      @media (max-width: 768px) {
+        .reel-control { top: 80% !important; }
+      }
+
       @apply md:h-[110vh] h-dvh overflow-hidden md:!-translate-y-[15%] md:mt-0 mt-20;
 
       video {
@@ -235,7 +242,7 @@ body::-webkit-scrollbar {
   }
 
   .testimonials-section {
-    @apply bg-milk relative w-full h-[120dvh];
+    @apply bg-milk relative w-full h-[120dvh] min-[769px]:-mt-[90vh];
 
     .pin-box {
       @apply flex items-center justify-center w-full ps-52 absolute 2xl:bottom-32 bottom-[50vh];

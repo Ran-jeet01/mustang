@@ -32,7 +32,7 @@ const FooterSection = () => {
       <div className="relative isolate bg-black md:pt-[12vh] pt-[10vh]">
         <div className="overflow-hidden z-10">
           <h1 className="general-title text-center text-milk py-5">
-            #CHUGRESPONSIBLY
+            #FUELEDBYMUSTANG
           </h1>
         </div>
 

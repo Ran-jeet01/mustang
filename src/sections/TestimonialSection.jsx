@@ -4,10 +4,6 @@ import gsap from "gsap";
 
 const TestimonialSection = () => {
   useGSAP(() => {
-    gsap.set(".testimonials-section", {
-      marginTop: "-140vh",
-    });
-
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".testimonials-section",
